@@ -1,0 +1,23 @@
+{% extends 'mahasiswa/base.html' %}{% load static %}
+{% block title %}Pembayaran QRIS | Pizza Sym{% endblock %}
+{% block content %}
+<section class="section-wrap" style="max-width:520px;margin:0 auto;padding:130px 20px 60px;text-align:center">
+  <h2>Pembayaran pesanan #{{ pesanan.pk }}</h2>
+  <p>{% for i in pesanan.item.all %}{{ i.nama_menu }} × {{ i.jumlah }} (Rp {{ i.subtotal }})<br>{% endfor %}</p>
+  <h3>Total: Rp {{ pesanan.total }}</h3>
+  {% if pesanan.status == 'belum' %}
+    {% if qris_ada %}
+      <img src="{% static qris %}" alt="Kode QRIS Pizza Sym" style="max-width:100%;width:320px">
+      <p>Scan QRIS, masukkan nominal sesuai total, lalu klik tombol di bawah.</p>
+      <form method="post">{% csrf_token %}<button class="checkout-button" type="submit">Saya sudah bayar</button></form>
+    {% else %}
+      <p><strong>QRIS belum tersedia.</strong> Silakan hubungi penjual.</p>
+    {% endif %}
+  {% elif pesanan.status == 'menunggu' %}
+    <p><strong>Menunggu verifikasi penjual.</strong> Simpan bukti bayar Anda, lalu muat ulang halaman ini untuk cek status.</p>
+  {% else %}
+    <p><strong>Pembayaran lunas.</strong> Pesanan Anda diproses.</p>
+  {% endif %}
+  <p><a href="{% url 'index' %}">Kembali ke toko</a></p>
+</section>
+{% endblock %}

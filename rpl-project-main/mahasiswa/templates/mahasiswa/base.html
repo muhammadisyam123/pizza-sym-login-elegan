@@ -1,0 +1,28 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24130f">
+  <title>{% block title %}Pizza Sym | Jual Beli Pizza{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'mahasiswa/css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'index' %}"><span class="brand-mark">P</span><span>PIZZA <b>SYM</b><small>FRESHLY BAKED, MADE WITH LOVE</small></span></a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#beranda">Beranda</a><a href="#menu">Menu Pizza</a><a href="#tentang">Tentang Kami</a>
+      <a href="{% url 'seller_login' %}">Login Penjual</a>
+    </nav>
+    <a class="cart-button" href="#keranjang">Keranjang <span id="cartCount">0</span></a>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="footer"><a class="brand footer-brand" href="#beranda"><span class="brand-mark">P</span><span>PIZZA <b>SYM</b><small>FRESHLY BAKED, MADE WITH LOVE</small></span></a><p>© 2026 Pizza Sym. Dibuat untuk pecinta pizza.</p></footer>
+  <script src="{% static 'mahasiswa/js/main.js' %}"></script>
+</body>
+</html>

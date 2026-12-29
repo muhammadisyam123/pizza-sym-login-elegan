@@ -1,0 +1,44 @@
+{% extends 'mahasiswa/base.html' %}{% load static %}
+{% block content %}
+<section class="hero" id="beranda">
+  <div class="hero-slides" aria-label="Pilihan pizza">
+    <div class="hero-slide active"><img src="{% static 'mahasiswa/img/pizza-hero.webp' %}" alt="Aneka pizza Pizza Sym"></div>
+    <div class="hero-slide"><img src="{% static 'mahasiswa/img/pizza-varian-1.jpeg' %}" alt="Pizza dengan topping pilihan"></div>
+    <div class="hero-slide"><img src="{% static 'mahasiswa/img/pizza-varian-2.webp' %}" alt="Pizza keju meleleh"></div>
+    <div class="hero-shade"></div>
+  </div>
+  <div class="hero-copy">
+    <span class="eyebrow">HANGAT • LEZAT • BIKIN HAPPY</span>
+    <h1>Selamat Datang Di<br><em>Jual Beli Pizza Sym</em></h1>
+    <p>Temukan pizza favoritmu dengan topping melimpah dan rasa yang bikin ingin pesan lagi.</p>
+    <a href="#menu" class="primary-button">Jelajahi Menu <span>→</span></a>
+  </div>
+  <div class="slide-dots" id="slideDots"><button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div>
+  <div class="hero-tag"><strong>100%</strong><span>BAKED WITH<br>LOVE</span></div>
+</section>
+
+<section class="welcome-strip"><span>🍕 Fresh from the oven</span><span>✦ Banyak pilihan topping</span><span>♡ Dibuat saat dipesan</span></section>
+
+{% for pesan in messages %}<p role="alert" style="text-align:center">{{ pesan }}</p>{% endfor %}
+<section class="menu-section section-wrap" id="menu">
+  <div class="section-heading"><div><span class="eyebrow dark-eyebrow">PILIHAN FAVORIT</span><h2>Menu <em>Pizza</em> Kami</h2></div><p>Pilih menu yang kamu suka, lalu tambahkan ke keranjang.</p></div>
+  <div class="product-grid">
+    {% for m in menu %}
+    <article class="product-card">
+      <div class="product-image"><img src="{{ m.url_gambar }}" alt="{{ m.nama }}"></div>
+      <div class="product-info"><div class="product-title"><h3>{{ m.nama }}</h3><span class="price">Rp {{ m.harga }}</span></div><p>{{ m.deskripsi }}</p><button class="add-button" data-id="{{ m.pk }}" data-name="{{ m.nama }}" data-price="{{ m.harga }}">+ Tambah ke keranjang</button></div>
+    </article>
+    {% empty %}<p>Menu belum tersedia.</p>{% endfor %}
+  </div>
+</section>
+
+<section class="cart-section section-wrap" id="keranjang">
+  <div class="section-heading"><div><span class="eyebrow dark-eyebrow">PESANANMU</span><h2>Keranjang <em>Belanja</em></h2></div><p>Periksa pesanan sebelum melanjutkan.</p></div>
+  <div class="cart-panel"><div id="cartItems" class="cart-items"><p class="empty-cart">Keranjangmu masih kosong. Yuk, pilih pizza favoritmu!</p></div><div class="cart-summary"><div><span>Total belanja</span><strong id="cartTotal">Rp0</strong></div><button class="checkout-button" id="checkoutButton" disabled>Lanjutkan Pesanan</button></div></div>
+  <div class="checkout-panel" id="checkoutPanel" hidden>
+    <h3>Detail Pemesan</h3><form id="checkoutForm" method="post" action="{% url 'buat_pesanan' %}">{% csrf_token %}<input type="hidden" name="cart" id="cartData"><label>Nama lengkap<input id="customerName" name="nama" required maxlength="100" placeholder="Masukkan nama"></label><label>Nomor WhatsApp<input id="customerPhone" name="whatsapp" required maxlength="20" inputmode="tel" placeholder="08xxxxxxxxxx"></label><label>Alamat pengantaran<textarea id="customerAddress" name="alamat" required maxlength="500" rows="3" placeholder="Masukkan alamat lengkap"></textarea></label><button class="checkout-button" type="submit">Pesan dan bayar dengan QRIS</button></form><div id="orderResult" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="about-section" id="tentang"><div class="about-inner"><span class="eyebrow">CERITA PIZZA SYM</span><h2>Pizza enak, momen<br>jadi lebih <em>hangat.</em></h2><p>Pizza Sym hadir untuk menemani waktu santai, berkumpul, dan berbagi cerita. Terima kasih sudah memilih kami!</p><a href="#menu" class="text-link">Lihat menu kami →</a></div></section>
+{% endblock %}

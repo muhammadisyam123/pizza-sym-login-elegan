@@ -1,0 +1,37 @@
+{% extends 'mahasiswa/base.html' %}
+{% load static %}
+{% block title %}Login Penjual | Pizza Sym{% endblock %}
+{% block content %}
+<section class="seller-login-hero">
+  <div class="seller-login-overlay"></div>
+  <div class="seller-login-content">
+    <div class="seller-login-intro">
+      <span class="seller-kicker">PIZZA SYM · SELLER ACCESS</span>
+      <h1>Rasa terbaik,<br><em>dimulai dari sini.</em></h1>
+      <p>Kelola toko Pizza Sym dengan mudah. Masuk ke akun penjual untuk melanjutkan.</p>
+    </div>
+    <div class="seller-card seller-card-photo">
+      <div class="login-brand-mark">P</div>
+      <span class="eyebrow dark-eyebrow">SELAMAT DATANG KEMBALI</span>
+      <h2>Login <em>Penjual</em></h2>
+      <p class="login-description">Silakan masuk menggunakan akun penjual Pizza Sym.</p>
+      {% if form.errors %}
+        <div class="login-error">Username atau password salah. Silakan coba lagi.</div>
+      {% endif %}
+      <form method="post" class="seller-form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <label>Username
+          <input type="text" name="username" autocomplete="username" required autofocus placeholder="Masukkan username">
+        </label>
+        <label>Password
+          <input type="password" name="password" autocomplete="current-password" required placeholder="Masukkan password">
+        </label>
+        <button class="checkout-button" type="submit">Masuk ke Dashboard <span>→</span></button>
+      </form>
+      <a class="seller-back" href="{% url 'index' %}">← Kembali ke halaman toko</a>
+      <div class="login-card-footer"><span></span> PRIVATE SELLER AREA <span></span></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
